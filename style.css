@@ -1,5 +1,6 @@
 :root{--bg:#070812;--panel:#0e1024;--panel2:#151838;--neon:#00f0ff;--pink:#ff2d95;--yellow:#ffe600;--green:#19e68c;--red:#ff3355;--text:#e8f6ff;--muted:#8a93b8;--border:#2a2f5c}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none !important}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Courier New",monospace}
 body{background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
 button{font-family:inherit;cursor:pointer;color:var(--text)}
@@ -8,7 +9,6 @@ button{font-family:inherit;cursor:pointer;color:var(--text)}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 /* start */
 .neon-sign{text-align:center;padding:34px 8px 18px;border:3px solid var(--pink);box-shadow:0 0 18px var(--pink),inset 0 0 18px rgba(255,45,149,.35);margin-top:14px;background:#0a0618}
-.sign-sub{color:var(--neon);letter-spacing:6px;font-size:12px;text-shadow:0 0 8px var(--neon)}
 .sign-title{font-size:44px;line-height:1.05;margin:12px 0;color:#fff;text-shadow:0 0 6px var(--neon),0 0 18px var(--neon),3px 3px 0 var(--pink);letter-spacing:2px}
 .sign-ver{color:var(--muted);font-size:12px}
 .start-panel,.over-panel{margin-top:16px;background:var(--panel);border:2px solid var(--border);padding:16px;display:flex;flex-direction:column;gap:12px}

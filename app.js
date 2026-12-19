@@ -1,5 +1,5 @@
 'use strict';
-/* OFFLINE CASINO v1.0.0 / assets v1 */
+/* OFFLINE CASINO v1.0.1 / assets v2 */
 /* ============ PURE LOGIC (testable) ============ */
 var INITIAL = 100000;
 function fmt(n){ return Math.round(n).toLocaleString('ja-JP'); }
@@ -208,7 +208,10 @@ function bgmStart(){ if(bgmOn || !state || state.muted) return; if(!ensureCtx())
     bgmStep++; }, 150); }
 function bgmStop(){ bgmOn=false; if(bgmTimer){ clearInterval(bgmTimer); bgmTimer=null; } }
 /* screens */
-function show(id){ ['screen-start','screen-lobby','screen-game','screen-over'].forEach(function(x){ $(x).hidden = x!==id; }); window.scrollTo(0,0); }
+var GAME_IDS=['slot','roulette','blackjack','poker','baccarat'];
+function show(id){ ['screen-start','screen-lobby','screen-game','screen-over'].forEach(function(x){ $(x).hidden = x!==id; });
+  if(id!=='screen-game'){ GAME_IDS.forEach(function(x){ $('game-'+x).hidden=true; }); currentGame=null; }
+  window.scrollTo(0,0); }
 function hud(el){ if(!state) return; el.innerHTML =
  '<div class="cell"><div class="k">BALANCE</div><div class="v gold">'+fmt(state.balance)+'</div></div>'+
  '<div class="cell"><div class="k">DAY</div><div class="v">'+dayNum()+'</div></div>'+
@@ -261,7 +264,7 @@ var currentGame=null;
 var TITLES={slot:'SLOT',roulette:'ROULETTE',blackjack:'BLACKJACK',poker:'POKER - TEXAS HOLDEM',baccarat:'BACCARAT'};
 document.querySelectorAll('[data-goto]').forEach(function(b){ b.onclick=function(){ sClick(); openGame(b.getAttribute('data-goto')); }; });
 function openGame(g){ bgmStop(); currentGame=g; $('game-title').textContent=TITLES[g];
-  ['slot','roulette','blackjack','poker','baccarat'].forEach(function(x){ $('game-'+x).hidden = x!==g; });
+  GAME_IDS.forEach(function(x){ $('game-'+x).hidden = x!==g; });
   restoreLastBet(); refreshHud(); show('screen-game'); }
 $('btn-back').onclick=function(){ sClick(); enterLobby(); };
 /* rules */
@@ -456,6 +459,6 @@ load(); if(state && state.gameOver) state=null;
 betAmount = (state && state.lastBet) || 1000;
 renderBetBars(); renderStart(); refreshHud(); show('screen-start');
 if(state && !state.gameOver){ /* 開始画面で「つづきから」を表示。デイリーはロビー入場時に判定 */ }
-if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js?v=1').catch(function(){}); }
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js?v=2').catch(function(){}); }
 })();
 }

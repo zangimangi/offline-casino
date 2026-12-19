@@ -4,8 +4,8 @@
 アーケード筐体を遊ぶ感覚で、見下ろし型カジノフロアの卓・筐体をタップして各ゲームに入ります。
 
 - 公開URL: https://zangimangi.github.io/offline-casino/ （リポジトリ: https://github.com/zangimangi/offline-casino）
-- 表示バージョン: **1.0.0**
-- 資産バージョン: **v1**（index.html の css/js クエリ、sw.js キャッシュ名 `offline-casino-v1`、manifest、icon 参照で統一）
+- 表示バージョン: **1.0.1**
+- 資産バージョン: **v2**（index.html の css/js クエリ、sw.js キャッシュ名 `offline-casino-v2`、manifest、icon 参照で統一）
 
 ## 遊び方
 
