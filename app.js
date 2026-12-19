@@ -1,5 +1,5 @@
 'use strict';
-/* OFFLINE CASINO v1.0.1 / assets v2 */
+/* OFFLINE CASINO v1.1.0 / assets v3 */
 /* ============ PURE LOGIC (testable) ============ */
 var INITIAL = 100000;
 function fmt(n){ return Math.round(n).toLocaleString('ja-JP'); }
@@ -267,6 +267,101 @@ function openGame(g){ bgmStop(); currentGame=g; $('game-title').textContent=TITL
   GAME_IDS.forEach(function(x){ $('game-'+x).hidden = x!==g; });
   restoreLastBet(); refreshHud(); show('screen-game'); }
 $('btn-back').onclick=function(){ sClick(); enterLobby(); };
+/* floor map: top-down pixel art of a dilapidated basement casino, drawn on canvas (no images) */
+var FC=$('floor-canvas'), FX=FC?FC.getContext('2d'):null;
+var PF={'C':['011','100','100','100','011'],'A':['010','101','111','101','101'],'S':['011','100','010','001','110'],'I':['111','010','010','010','111'],'N':['101','111','111','101','101'],'O':['010','101','101','101','010'],'P':['110','101','110','100','100'],'K':['101','101','110','101','101'],'E':['111','100','110','100','111'],'R':['110','101','110','101','101']};
+function R(x,y,w,h,c){ FX.fillStyle=c; FX.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h)); }
+function pText(s,x,y,sc,cols){ for(var i=0;i<s.length;i++){ var g=PF[s[i]]; if(!g) continue; FX.fillStyle=Array.isArray(cols)?cols[i]:cols; for(var r=0;r<5;r++) for(var c=0;c<3;c++) if(g[r].charAt(c)==='1') FX.fillRect(x+i*4*sc+c*sc, y+r*sc, sc, sc); } }
+function sRand(seed){ var s=seed|0; return function(){ s=s+0x6D2B79F5|0; var t=Math.imul(s^s>>>15,1|s); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function disc(cx,cy,r,c){ for(var dy=-r;dy<=r;dy+=2){ var w=Math.floor(Math.sqrt(r*r-dy*dy)); R(cx-w,cy+dy,w*2,2,c); } }
+function oval(cx,cy,w,h,c){ for(var y=-h/2;y<h/2;y+=4){ var t=Math.abs(y+2)/(h/2); var inset=t*t*w*0.16; R(cx-w/2+inset,cy+y,w-2*inset,4,c); } }
+function worn(x,y,w,h,c,n,seed){ var rnd=sRand(seed); for(var i=0;i<n;i++){ R(x+Math.floor(rnd()*w), y+Math.floor(rnd()*h), 2,2, c); } }
+function slotCab(x,y,broken){
+  R(x,y+2,38,44,'#0a0a0b'); R(x,y,38,44,'#33343a'); R(x,y,38,4,'#45464e');
+  R(x+3,y+6,32,8, broken?'#1d1d20':'#57451a'); if(!broken){ R(x+6,y+8,4,3,'#ffe600'); R(x+17,y+8,4,3,'#ff3355'); R(x+28,y+8,4,3,'#2ee66b'); }
+  R(x+4,y+17,30,15, broken?'#0b0d0b':'#12241a');
+  if(broken){ R(x+8,y+19,2,2,'#6d6d72'); R(x+12,y+23,2,2,'#6d6d72'); R(x+17,y+26,2,2,'#6d6d72'); R(x+23,y+21,2,2,'#56565c'); }
+  else { for(var i=0;i<3;i++){ R(x+7+i*9,y+19,7,11,'#cfd2cc'); R(x+9+i*9,y+22,3,3, i===1?'#ff3355':'#22242a'); } }
+  R(x+4,y+35,30,8,'#26262b'); R(x+28,y+37,3,4,'#ff3355'); R(x+7,y+38,10,2,'#17171a');
+  R(x+42,y+15,11,13,'#0a0a0b'); R(x+43,y+14,9,12,'#4a1620'); R(x+45,y+17,5,5,'#2c0d13');
+}
+function drawFloor(){
+  if(!FX) return;
+  var i,x,y,rnd;
+  /* old tile floor */
+  R(0,0,256,320,'#101012');
+  for(y=26;y<306;y+=16) for(x=10;x<246;x+=16){
+    var alt=((x/16)+(y/16))%2===0; R(x,y,16,16, alt?'#26262a':'#202024'); R(x,y,16,1,'#141416'); R(x,y,1,16,'#141416');
+    rnd=sRand(x*7+y*13);
+    if(rnd()<0.30){ var cx=x+2+Math.floor(rnd()*10), cy=y+2+Math.floor(rnd()*10); R(cx,cy,5,1,'#101013'); R(cx+4,cy+1,1,4,'#101013'); }
+    if(rnd()<0.18){ R(x+3+Math.floor(rnd()*8), y+3+Math.floor(rnd()*8), 4,3,'#17171a'); }
+  }
+  /* cheap carpet patches (worn, offset) */
+  R(134,38,110,78,'#43141d'); R(134,38,110,3,'#5e1d29'); R(134,113,110,3,'#5e1d29'); worn(136,40,106,74,'#26262a',26,41);
+  R(88,224,108,66,'#14331f'); R(88,224,108,3,'#1f5231'); R(88,287,108,3,'#1f5231'); worn(90,226,104,62,'#202024',22,97);
+  /* walls: patchwork, peeling wallpaper */
+  R(0,0,256,26,'#2c2a2a'); R(0,22,256,4,'#17171a');
+  R(6,3,20,15,'#3a3436'); R(120,2,16,10,'#38312b'); R(238,4,14,16,'#33302c'); R(44,16,12,8,'#55504a'); R(150,16,10,7,'#4c463f'); R(96,3,9,7,'#55504a');
+  R(0,306,256,14,'#252325'); R(0,306,256,3,'#17171a'); R(30,310,18,7,'#38312b'); R(150,309,14,8,'#33302c'); R(226,310,16,7,'#3a3436');
+  R(0,26,10,280,'#292727'); R(2,60,6,26,'#38312b'); R(2,180,6,20,'#33302c'); R(246,26,10,280,'#292727'); R(248,90,6,24,'#38312b'); R(248,230,6,20,'#33302c');
+  /* torn poster (illegible) */
+  R(28,4,26,16,'#6b6250'); R(28,4,26,4,'#8f2436'); R(31,11,18,2,'#3d382e'); R(31,15,13,2,'#3d382e'); R(48,14,6,6,'#101012');
+  /* CASINO neon sign (flickers, the O is faulty) + red neon logo mark */
+  R(68,2,92,21,'#0c0c0e'); R(68,2,92,2,'#1d3a26');
+  var cols=[]; for(i=0;i<6;i++) cols.push(FL.casino[i] ? '#39ff6a' : '#123f22');
+  pText('CASINO',80,5,3,cols);
+  if(FL.logo){ R(172,4,3,3,'#ff3355'); R(178,4,3,3,'#ff3355'); R(169,10,3,3,'#ff3355'); R(181,10,3,3,'#ff3355'); R(172,16,3,3,'#ff3355'); R(178,16,3,3,'#ff3355'); R(175,10,4,4,'#ff3355'); }
+  else { R(175,10,4,4,'#57101d'); }
+  /* electrical panel + exposed wiring */
+  R(202,3,32,20,'#3a3d42'); R(202,3,32,2,'#101012'); R(205,7,8,6,'#17181c'); R(216,7,4,4,'#ff3355'); R(223,7,4,4,'#ffe600'); R(205,16,26,3,'#c9a227'); R(207,16,4,3,'#17171a'); R(215,16,4,3,'#17171a'); R(223,16,4,3,'#17171a');
+  R(217,23,3,10,'#0b0b0c'); R(217,31,22,3,'#0b0b0c'); R(238,31,3,80,'#0b0b0c'); R(236,60,2,14,'#ffe600');
+  /* security camera (top-left corner), LED blinks */
+  R(12,29,11,7,'#3c3c40'); R(21,33,5,4,'#0a0a0c'); R(26,34,3,2,'#2ee66b'); if(FL.led) R(14,30,2,2,'#ff3355');
+  /* slot cabinets along the left wall (middle one broken) + stools */
+  slotCab(14,38,false); slotCab(18,94,true); slotCab(13,148,false);
+  /* floor cable with tape, running to the baccarat table */
+  R(34,194,52,3,'#0b0b0c'); R(84,196,4,3,'#0b0b0c'); R(86,198,14,3,'#0b0b0c'); R(98,200,4,30,'#0b0b0c');
+  R(48,194,5,3,'#c9a227'); R(70,194,5,3,'#c9a227'); R(90,198,5,3,'#c9a227');
+  /* roulette table on worn carpet */
+  oval(190,77,100,62,'#0a0a0b'); oval(190,77,96,58,'#4a3421'); oval(190,77,84,46,'#0d5c36'); worn(152,58,76,38,'#0a4527',16,7);
+  disc(168,77,13,'#26262c'); disc(168,77,9,'#15151a');
+  R(160,68,5,5,'#8f0000'); R(172,68,5,5,'#101018'); R(160,80,5,5,'#101018'); R(172,80,5,5,'#8f0000'); R(166,75,4,4,'#ffe600'); R(178,64,3,3,'#f2f2f2');
+  R(206,62,5,5,'#f2f2f2'); R(213,62,5,5,'#8f2436'); R(206,70,5,5,'#2255cc'); R(220,86,7,9,'#e8e8e8'); R(228,84,7,9,'#e8e8e8');
+  /* POKER hanging sign */
+  R(186,116,56,16,'#0c0c0e'); R(186,116,56,2,'#3a3410');
+  pText('POKER',195,119,2, FL.poker ? '#ffe600' : '#4d430d');
+  /* poker table */
+  oval(205,168,86,60,'#0a0a0b'); oval(205,168,82,56,'#4a3421'); oval(205,168,70,44,'#0b4f2e'); worn(176,150,58,36,'#083d22',14,23);
+  for(i=0;i<5;i++){ R(186+i*8,163,6,9,'#dcdcdc'); }
+  R(176,182,5,5,'#f2f2f2'); R(226,150,5,5,'#8f2436'); R(233,150,5,5,'#f2f2f2'); R(205,182,5,5,'#2255cc');
+  /* blackjack table (stepped half-oval) */
+  R(82,118,72,8,'#4a3421'); R(78,126,80,8,'#4a3421'); R(78,134,80,8,'#4a3421'); R(82,142,72,8,'#4a3421'); R(88,150,60,8,'#4a3421'); R(96,158,44,6,'#4a3421');
+  R(88,121,60,5,'#0d5c36'); R(84,129,68,5,'#0d5c36'); R(84,137,68,5,'#0d5c36'); R(88,145,60,5,'#0d5c36'); R(94,152,48,5,'#0d5c36');
+  R(104,128,7,9,'#e8e8e8'); R(113,128,7,9,'#7d1220'); R(98,146,5,5,'#f2f2f2'); R(132,146,5,5,'#2255cc');
+  /* baccarat table on worn green carpet */
+  R(96,232,92,50,'#0a0a0b'); R(98,234,88,46,'#4a3421'); R(104,239,76,36,'#0d5c36'); worn(106,241,72,32,'#0a4527',10,59);
+  R(104,239,76,2,'#2c1e10'); R(110,246,20,13,'#0a4527'); R(154,246,20,13,'#0a4527');
+  R(113,249,7,9,'#e8e8e8'); R(122,249,7,9,'#e8e8e8'); R(157,249,7,9,'#7d1220'); R(166,249,7,9,'#e8e8e8');
+  R(136,262,5,5,'#f2f2f2'); R(146,262,5,5,'#8f2436'); R(118,266,5,5,'#2255cc');
+  /* bar counter (bottom-left): bottles, glasses, ashtray */
+  R(14,238,18,62,'#26211c'); R(14,238,18,10,'#3a2c20');
+  var bc=['#2ee66b','#ffe600','#ff3355','#c9a227','#2ee66b','#ff3355'];
+  for(i=0;i<6;i++){ var bx=16+(i%3)*6, by=241+Math.floor(i/3)*5; R(bx,by,3,5,bc[i]); R(bx+1,by-2,1,2,bc[i]); }
+  R(17,256,3,6,'#9fb7a8'); R(24,256,3,6,'#9fb7a8'); R(17,270,12,2,'#3a2c20'); R(20,276,3,3,'#d8d8d8'); R(26,282,3,3,'#d8d8d8');
+  R(36,248,10,10,'#4a1620'); R(36,268,10,10,'#4a1620'); R(38,284,14,11,'#2c2620'); disc(45,289,4,'#55565c'); R(44,287,3,1,'#e8e8e8');
+  /* leaning panel + crates (clutter, asymmetric) */
+  R(58,204,26,9,'#2c2c30'); R(58,204,26,2,'#45464e'); R(62,209,16,2,'#17171a');
+  R(210,284,30,20,'#3a3128'); R(210,284,30,3,'#57493a'); R(214,288,22,2,'#241d16'); R(196,292,14,12,'#33291f'); R(196,292,14,3,'#4c3f30');
+}
+var FL={casino:[1,1,1,1,1,1],poker:1,logo:1,led:1};
+function floorTick(){ if(!FX || $('screen-lobby').hidden) return;
+  FL.led=FL.led?0:1; FL.poker=Math.random()<0.12?0:1; FL.logo=Math.random()<0.28?0:1;
+  var blackout=Math.random()<0.06;
+  for(var i=0;i<6;i++) FL.casino[i]= blackout?0:(Math.random()<0.15?0:1);
+  FL.casino[5]=Math.random()<0.45?0:1;
+  drawFloor(); }
+drawFloor();
+setInterval(floorTick,160);
 /* rules */
 var RULES={
 slot:'<b>ビデオスロット</b>\n5リール×3行、5ペイライン（中段／上段／下段／V字／逆V字）。\n賭け額は総賭け額。1ライン賭け額＝総賭け額÷5。\n左端から同じシンボルが3つ以上連続すると、ライン賭け額×下表で配当。複数ライン同時成立あり。\n\n配当（3/4/5個）\n7: 50/200/1000\nBAR: 25/100/400\nDIA: 15/50/200\nBEL: 10/30/120\nSTA: 8/20/80\nCIR: 5/15/50\nTRI: 4/10/40\nSQU: 3/8/30\n（シンボル出現率は 7 が最も低く SQU が最も高い加重抽選）',
@@ -459,6 +554,6 @@ load(); if(state && state.gameOver) state=null;
 betAmount = (state && state.lastBet) || 1000;
 renderBetBars(); renderStart(); refreshHud(); show('screen-start');
 if(state && !state.gameOver){ /* 開始画面で「つづきから」を表示。デイリーはロビー入場時に判定 */ }
-if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js?v=2').catch(function(){}); }
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js?v=3').catch(function(){}); }
 })();
 }

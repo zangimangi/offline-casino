@@ -1,11 +1,11 @@
 # OFFLINE CASINO
 
 サイバーパンク × 細かいピクセルアートの、スマホメイン・ブラウザ向け1人用カジノゲーム。
-アーケード筐体を遊ぶ感覚で、見下ろし型カジノフロアの卓・筐体をタップして各ゲームに入ります。
+アーケード筐体を遊ぶ感覚で、見下ろし型カジノフロアの卓・筐体をタップして各ゲームに入ります。フロアは古い都市ビルの地下にある荒廃した地下カジノを、Canvasのピクセル描画（外部画像なし）で再現しています。
 
 - 公開URL: https://zangimangi.github.io/offline-casino/ （リポジトリ: https://github.com/zangimangi/offline-casino）
-- 表示バージョン: **1.0.1**
-- 資産バージョン: **v2**（index.html の css/js クエリ、sw.js キャッシュ名 `offline-casino-v2`、manifest、icon 参照で統一）
+- 表示バージョン: **1.1.0**
+- 資産バージョン: **v3**（index.html の css/js クエリ、sw.js キャッシュ名 `offline-casino-v3`、manifest、icon 参照で統一）
 
 ## 遊び方
 

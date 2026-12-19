@@ -1,6 +1,6 @@
-/* OFFLINE CASINO assets v2 */
-var CACHE = 'offline-casino-v2';
-var ASSETS = ['./', './index.html?v=2', './style.css?v=2', './app.js?v=2', './manifest.webmanifest?v=2', './icon.svg?v=2'];
+/* OFFLINE CASINO assets v3 */
+var CACHE = 'offline-casino-v3';
+var ASSETS = ['./', './index.html?v=3', './style.css?v=3', './app.js?v=3', './manifest.webmanifest?v=3', './icon.svg?v=3'];
 self.addEventListener('install', function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(ASSETS); }).then(function(){ return self.skipWaiting(); }));
 });
