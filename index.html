@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070812">
+<title>OFFLINE CASINO</title>
+<link rel="manifest" href="manifest.webmanifest?v=1">
+<link rel="icon" href="icon.svg?v=1" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div id="app">
+  <!-- START -->
+  <section id="screen-start" class="screen">
+    <div class="neon-sign">
+      <div class="sign-sub">CYBER ARCADE</div>
+      <h1 class="sign-title">OFFLINE<br>CASINO</h1>
+      <div class="sign-ver">ver 1.0.0</div>
+    </div>
+    <div class="start-panel">
+      <div class="best-row"><span>BEST SCORE</span><strong id="best-score">0</strong></div>
+      <button id="btn-continue" class="btn btn-main" hidden>つづきから</button>
+      <button id="btn-newrun" class="btn btn-sub">新規ラン開始</button>
+      <div class="start-note">初期資金 100,000 / 所持金0以下でゲームオーバー</div>
+    </div>
+  </section>
+
+  <!-- LOBBY / FLOOR -->
+  <section id="screen-lobby" class="screen" hidden>
+    <header class="hud" id="hud-lobby"></header>
+    <div class="floor-wrap">
+      <div class="floor" id="floor">
+        <div class="floor-lights"></div>
+        <button class="machine slot-cab" data-goto="slot"><span class="cab-screen"><i>7 7 7</i></span><span class="cab-name">SLOT</span><span class="cab-sub">5 REEL</span></button>
+        <button class="table t-roulette" data-goto="roulette"><span class="felt oval"><i>0 32 15</i></span><span class="t-name">ROULETTE</span></button>
+        <button class="table t-bj" data-goto="blackjack"><span class="felt semi"><i>A K</i></span><span class="t-name">BLACKJACK</span></button>
+        <button class="table t-poker" data-goto="poker"><span class="felt oval2"><i>HOLDEM</i></span><span class="t-name">POKER</span></button>
+        <button class="table t-bac" data-goto="baccarat"><span class="felt rect"><i>P / B</i></span><span class="t-name">BACCARAT</span></button>
+        <div class="floor-bar"><span>BAR</span></div>
+        <div class="floor-plant p1"></div><div class="floor-plant p2"></div>
+      </div>
+    </div>
+    <div class="lobby-foot">
+      <button id="btn-mute" class="btn btn-mini">SOUND: ON</button>
+      <button id="btn-to-start" class="btn btn-mini">タイトルへ</button>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section id="screen-game" class="screen" hidden>
+    <header class="hud" id="hud-game"></header>
+    <div class="game-head">
+      <button id="btn-back" class="btn btn-mini">&lt; フロア</button>
+      <h2 id="game-title">SLOT</h2>
+      <button id="btn-rules" class="btn btn-mini">ルール</button>
+    </div>
+
+    <div id="game-slot" class="game" hidden>
+      <div class="slot-machine">
+        <div class="slot-marquee">NEON JACKPOT</div>
+        <div class="slot-grid" id="slot-grid"></div>
+        <div class="slot-lines" id="slot-lines"></div>
+      </div>
+      <div class="result" id="slot-result"></div>
+      <div class="betbar" data-betbar></div>
+      <button class="btn btn-main act" id="slot-spin">SPIN</button>
+    </div>
+
+    <div id="game-roulette" class="game" hidden>
+      <div class="wheel" id="wheel"></div>
+      <div class="wheel-result" id="roulette-result">ボール待機中</div>
+      <div class="r-board" id="r-board"></div>
+      <div class="r-outside" id="r-outside"></div>
+      <div class="r-bets" id="r-bets"></div>
+      <div class="betbar" data-betbar></div>
+      <div class="row">
+        <button class="btn btn-sub act" id="r-clear">賭けクリア</button>
+        <button class="btn btn-main act" id="r-spin">SPIN</button>
+      </div>
+    </div>
+
+    <div id="game-blackjack" class="game" hidden>
+      <div class="table-area">
+        <div class="hand-label">DEALER <span id="bj-dscore"></span></div>
+        <div class="cards" id="bj-dealer"></div>
+        <div class="hand-label">YOU <span id="bj-pscore"></span></div>
+        <div class="cards" id="bj-player"></div>
+      </div>
+      <div class="result" id="bj-result"></div>
+      <div class="betbar" data-betbar></div>
+      <div class="row" id="bj-betrow"><button class="btn btn-main act" id="bj-deal">DEAL</button></div>
+      <div class="row" id="bj-actions" hidden>
+        <button class="btn btn-sub act" data-bj="hit">HIT</button>
+        <button class="btn btn-sub act" data-bj="stand">STAND</button>
+        <button class="btn btn-sub act" data-bj="double">DOUBLE</button>
+        <button class="btn btn-sub act" data-bj="split">SPLIT</button>
+        <button class="btn btn-sub act" data-bj="surrender">SURRENDER</button>
+      </div>
+    </div>
+
+    <div id="game-poker" class="game" hidden>
+      <div class="table-area">
+        <div class="hand-label">CPU <span id="pk-cpu-info"></span></div>
+        <div class="cards" id="pk-cpu"></div>
+        <div class="hand-label">BOARD / POT <span id="pk-pot"></span></div>
+        <div class="cards" id="pk-board"></div>
+        <div class="hand-label">YOU <span id="pk-you-info"></span></div>
+        <div class="cards" id="pk-player"></div>
+      </div>
+      <div class="result" id="pk-result"></div>
+      <div class="betbar" data-betbar></div>
+      <div class="row" id="pk-betrow"><button class="btn btn-main act" id="pk-deal">ハンド開始（SB 500 / BB 1,000）</button></div>
+      <div class="row" id="pk-actions" hidden>
+        <button class="btn btn-sub act" data-pk="fold">FOLD</button>
+        <button class="btn btn-sub act" data-pk="checkcall" id="pk-checkcall">CHECK</button>
+        <button class="btn btn-sub act" data-pk="raise">RAISE +1,000</button>
+      </div>
+    </div>
+
+    <div id="game-baccarat" class="game" hidden>
+      <div class="table-area">
+        <div class="hand-label">PLAYER <span id="bac-pscore"></span></div>
+        <div class="cards" id="bac-player"></div>
+        <div class="hand-label">BANKER <span id="bac-bscore"></span></div>
+        <div class="cards" id="bac-banker"></div>
+      </div>
+      <div class="result" id="bac-result"></div>
+      <div class="row" id="bac-choice">
+        <button class="btn btn-sub act" data-bac="player">PLAYER</button>
+        <button class="btn btn-sub act" data-bac="banker">BANKER</button>
+        <button class="btn btn-sub act" data-bac="tie">TIE 8:1</button>
+      </div>
+      <div class="betbar" data-betbar></div>
+      <button class="btn btn-main act" id="bac-deal">DEAL</button>
+    </div>
+  </section>
+
+  <!-- GAME OVER -->
+  <section id="screen-over" class="screen" hidden>
+    <div class="over-panel">
+      <h2 class="over-title">GAME OVER</h2>
+      <div class="best-row"><span>FINAL SCORE</span><strong id="over-score">0</strong></div>
+      <div class="best-row"><span>MAX BALANCE</span><strong id="over-max">0</strong></div>
+      <div class="best-row"><span>BEST SCORE</span><strong id="over-best">0</strong></div>
+      <button id="btn-restart" class="btn btn-main">新規ランでリスタート</button>
+      <button id="btn-over-title" class="btn btn-sub">タイトルへ</button>
+    </div>
+  </section>
+</div>
+
+<!-- RULES MODAL -->
+<div id="modal-rules" class="modal" hidden>
+  <div class="modal-box">
+    <div class="modal-head"><h3 id="rules-title">ルール</h3><button id="btn-rules-close" class="btn btn-mini">X</button></div>
+    <div class="modal-body" id="rules-body"></div>
+  </div>
+</div>
+
+<!-- NOTICE MODAL -->
+<div id="modal-notice" class="modal" hidden>
+  <div class="modal-box small">
+    <div class="modal-body center" id="notice-body"></div>
+    <button id="btn-notice-ok" class="btn btn-main">OK</button>
+  </div>
+</div>
+
+<script src="app.js?v=1"></script>
+</body>
+</html>
