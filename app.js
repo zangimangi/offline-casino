@@ -1,5 +1,5 @@
 'use strict';
-/* OFFLINE CASINO v1.1.0 / assets v3 */
+/* OFFLINE CASINO v1.1.1 / assets v4 */
 /* ============ PURE LOGIC (testable) ============ */
 var INITIAL = 100000;
 function fmt(n){ return Math.round(n).toLocaleString('ja-JP'); }
@@ -554,6 +554,6 @@ load(); if(state && state.gameOver) state=null;
 betAmount = (state && state.lastBet) || 1000;
 renderBetBars(); renderStart(); refreshHud(); show('screen-start');
 if(state && !state.gameOver){ /* 開始画面で「つづきから」を表示。デイリーはロビー入場時に判定 */ }
-if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js?v=3').catch(function(){}); }
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js?v=4').catch(function(){}); }
 })();
 }

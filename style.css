@@ -38,8 +38,8 @@ button{font-family:inherit;cursor:pointer;color:var(--text)}
 .fzone .tag{position:absolute;left:2px;bottom:2px;background:rgba(5,5,6,.85);border:1px solid #4a4a4f;color:#e8f2e9;font-size:9px;font-weight:bold;letter-spacing:1px;padding:2px 4px;pointer-events:none}
 .lobby-foot{display:flex;gap:8px;margin-top:10px;justify-content:space-between}
 /* game */
-.game-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 10px}
-.game-head h2{margin:0;font-size:18px;letter-spacing:2px;color:#fff;text-shadow:0 0 8px var(--neon)}
+.game-head{display:flex;align-items:center;justify-content:space-between;gap:8px;white-space:nowrap;margin:6px 0 10px}
+.game-head h2{margin:0;font-size:16px;letter-spacing:1px;white-space:nowrap;text-align:center;flex:1;color:#fff;text-shadow:0 0 8px var(--neon)}
 .game{background:var(--panel);border:2px solid var(--border);padding:12px;display:flex;flex-direction:column;gap:12px}
 .result{min-height:22px;text-align:center;font-size:15px;font-weight:bold;color:var(--yellow);white-space:pre-line}
 .row{display:flex;gap:8px}.row .btn{flex:1}
@@ -48,8 +48,8 @@ button{font-family:inherit;cursor:pointer;color:var(--text)}
 .betbar{background:var(--panel2);border:1px solid var(--border);padding:10px}
 .betbar .bet-total{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px}
 .betbar .bet-total strong{color:var(--yellow);font-size:18px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{flex:1;min-width:52px;border-radius:50%;width:52px;height:52px;border:3px dashed #fff;font-weight:bold;font-size:12px;color:#fff}
+.chips{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.chip{border-radius:50%;width:100%;aspect-ratio:1;height:auto;min-width:0;padding:0;border:3px dashed #fff;font-weight:bold;font-size:12px;color:#fff}
 .chip.c100{background:#2255cc}.chip.c500{background:#cc2222}.chip.c1000{background:#111;border-color:var(--yellow)}
 .chip.c5000{background:#7a1fd0}.chip.c10000{background:#0c8a5a}.chip.c50000{background:#e07b00}
 .bet-clear{margin-top:8px;width:100%}
@@ -92,3 +92,5 @@ button{font-family:inherit;cursor:pointer;color:var(--text)}
 .modal-body.center{text-align:center;font-size:16px;margin-bottom:12px}
 .over-title{text-align:center;color:var(--pink);font-size:34px;text-shadow:0 0 12px var(--pink);margin:6px 0}
 @media (min-width:521px){.sign-title{font-size:52px}}
+
+@media (max-width:380px){.game-head h2{font-size:13px}.game-head .btn-mini{padding:7px 6px}}
